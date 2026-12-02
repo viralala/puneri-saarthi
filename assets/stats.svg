@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Pune is the 5th most congested city; Line 3 opened with 17 of 23 stations; PMPML runs 27 buses per lakh people against 60 needed"><title>Pune is the 5th most congested city; Line 3 opened with 17 of 23 stations; PMPML runs 27 buses per lakh people against 60 needed</title>
+<style>
+.h{font-family:Bahnschrift,'Oswald','Roboto Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;font-weight:700;font-stretch:condensed}
+.m{font-family:ui-monospace,Consolas,'SF Mono',Menlo,monospace;letter-spacing:1.5px}
+.b{font-family:'Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif}
+.d{font-family:'Nirmala UI','Noto Sans Devanagari','Kohinoor Devanagari',Mangal,sans-serif;font-weight:700}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) .6s both}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.jit{animation:jit 2.4s steps(1) infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes jit{0%{transform:translate(4px,3px)}33%{transform:translate(5px,2px)}66%{transform:translate(3px,4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;stroke-dashoffset:0!important}}
+</style><defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#C9C2B2" opacity=".7"/></pattern></defs><rect width="1200" height="400" rx="14" fill="#F4EFE2"/><rect width="1200" height="400" rx="14" fill="url(#dots)"/>
+<line x1="400" y1="30" x2="400" y2="350" stroke="#C9C2B2" stroke-width="1.5"/><line x1="800" y1="30" x2="800" y2="350" stroke="#C9C2B2" stroke-width="1.5"/>
+<text class="m" x="36" y="52" font-size="11" fill="#7A7263">PUNE · TOMTOM TRAFFIC INDEX 2025</text>
+<text class="h" x="36" y="180" font-size="128" fill="#0078BF"><tspan class="jit">5TH</tspan></text>
+<text class="h pop" x="32" y="176" font-size="128" fill="#FF48B0">5TH</text>
+<text class="h rise" style="animation-delay:.4s" x="230" y="122" font-size="26" fill="#34322E">MOST</text>
+<text class="h rise" style="animation-delay:.5s" x="230" y="150" font-size="26" fill="#34322E">CONGESTED</text>
+<text class="h rise" style="animation-delay:.6s" x="230" y="178" font-size="26" fill="#34322E">CITY ON EARTH</text>
+<text class="h rise" style="animation-delay:.9s" x="36" y="268" font-size="62" fill="#0078BF">152 HRS</text>
+<text class="b rise" style="animation-delay:1.1s" x="36" y="298" font-size="16" fill="#7A7263">lost per commuter, every year, in rush hour</text>
+<text class="m rise" style="animation-delay:1.2s" x="36" y="326" font-size="11" fill="#7A7263">AVG SPEED 18 KM/H · CONGESTION 71.1%</text>
+
+<text class="m" x="436" y="52" font-size="11" fill="#7A7263">LINE 3 · PINK LINE · OPENED 4 NOV 2026</text>
+<path class="draw" pathLength="1" d="M420 128 L780 128" stroke="#FF48B0" stroke-width="5"/>
+<circle class="pop" style="animation-delay:0.30s" cx="440.0" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.36s" cx="454.5" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.42s" cx="469.1" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.48s" cx="483.6" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.54s" cx="498.2" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.60s" cx="512.7" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.66s" cx="527.3" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.72s" cx="541.8" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.78s" cx="556.4" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.84s" cx="570.9" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.90s" cx="585.5" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><g class="blink" style="animation-delay:1.1s"><circle cx="600.0" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M597.0 125 l6 6 M603.0 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><g class="blink" style="animation-delay:1.2s"><circle cx="614.5" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M611.5 125 l6 6 M617.5 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><g class="blink" style="animation-delay:1.3s"><circle cx="629.1" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M626.1 125 l6 6 M632.1 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><g class="blink" style="animation-delay:1.4s"><circle cx="643.6" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M640.6 125 l6 6 M646.6 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><circle class="pop" style="animation-delay:1.20s" cx="658.2" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><g class="blink" style="animation-delay:1.6s"><circle cx="672.7" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M669.7 125 l6 6 M675.7 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><circle class="pop" style="animation-delay:1.32s" cx="687.3" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:1.38s" cx="701.8" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:1.44s" cx="716.4" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:1.50s" cx="730.9" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><g class="blink" style="animation-delay:2.1s"><circle cx="745.5" cy="128" r="6" fill="#0078BF" stroke="#1D2A6B" stroke-width="2"/><path d="M742.5 125 l6 6 M748.5 125 l-6 6" stroke="#FBF8F0" stroke-width="1.8"/></g><circle class="pop" style="animation-delay:1.62s" cx="760.0" cy="128" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/>
+<text class="m" x="440" y="160" font-size="10" fill="#7A7263">MAAN</text><text class="m" x="760" y="160" font-size="10" fill="#7A7263" text-anchor="end">CIVIL COURT</text>
+<text class="h rise" style="animation-delay:.8s" x="436" y="262" font-size="96" fill="#34322E">17/23</text>
+<text class="h rise" style="animation-delay:1s" x="440" y="298" font-size="28" fill="#FF48B0">STATIONS OPEN</text>
+<text class="b rise" style="animation-delay:1.2s" x="440" y="326" font-size="15" fill="#7A7263">6 still closed, so riders must replan</text>
+
+<text class="m" x="836" y="52" font-size="11" fill="#7A7263">PMPML BUSES PER LAKH PEOPLE</text>
+<rect x="836" y="118" width="320" height="36" rx="18" fill="none" stroke="#0078BF" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text class="h" x="1146" y="143" font-size="20" fill="#0078BF" text-anchor="end">60 NEEDED</text>
+<rect class="grow" x="836" y="74" width="154" height="36" rx="18" fill="#FF48B0" stroke="#34322E" stroke-width="2"/>
+<text class="h rise" style="animation-delay:1.6s" x="852" y="99" font-size="20" fill="#34322E">27 TODAY</text>
+<text class="h rise" style="animation-delay:1s" x="836" y="262" font-size="78" fill="#FF48B0">28–30%</text>
+<text class="b rise" style="animation-delay:1.2s" x="838" y="298" font-size="15" fill="#7A7263">of metro riders depend on feeder</text>
+<text class="b rise" style="animation-delay:1.2s" x="838" y="318" font-size="15" fill="#7A7263">buses and autos for the last mile</text>
+<text class="m" x="36" y="382" font-size="10" fill="#7A7263">SOURCES: TOMTOM TRAFFIC INDEX 2025 · MAHA METRO (CONSTRUCTION WORLD, PUNEKAR NEWS) · PMPML MD VIA FREE PRESS JOURNAL</text></svg>

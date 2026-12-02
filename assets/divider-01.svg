@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" width="1200" height="80" role="img" aria-label="Section 01: THE PROBLEM"><title>Section 01: THE PROBLEM</title>
+<style>
+.h{font-family:Bahnschrift,'Oswald','Roboto Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;font-weight:700;font-stretch:condensed}
+.m{font-family:ui-monospace,Consolas,'SF Mono',Menlo,monospace;letter-spacing:1.5px}
+.b{font-family:'Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif}
+.d{font-family:'Nirmala UI','Noto Sans Devanagari','Kohinoor Devanagari',Mangal,sans-serif;font-weight:700}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) .6s both}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.jit{animation:jit 2.4s steps(1) infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes jit{0%{transform:translate(4px,3px)}33%{transform:translate(5px,2px)}66%{transform:translate(3px,4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;stroke-dashoffset:0!important}}
+</style><defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#C9C2B2" opacity=".7"/></pattern></defs><rect width="1200" height="80" rx="14" fill="#F4EFE2"/><rect width="1200" height="80" rx="14" fill="url(#dots)"/>
+<path class="draw" pathLength="1" d="M20 40 L1180 40" stroke="#FF48B0" stroke-width="5"/>
+<circle class="pop" style="animation-delay:0.4s" cx="520" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.5s" cx="630" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.6s" cx="740" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.7s" cx="850" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.8s" cx="960" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:0.9s" cx="1070" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/><circle class="pop" style="animation-delay:1.0s" cx="1180" cy="40" r="6" fill="#FBF8F0" stroke="#34322E" stroke-width="2.5"/>
+<circle cx="0" cy="0" r="7" fill="#0078BF" stroke="#34322E" stroke-width="2"><animateMotion path="M470 40 L1180 40" dur="5s" begin="1s" repeatCount="indefinite"/></circle>
+<rect x="20" y="16" width="243" height="48" rx="24" fill="#F4EFE2"/>
+<circle class="pop" cx="44" cy="40" r="17" fill="#FF48B0" stroke="#34322E" stroke-width="3"/>
+<text class="m" x="44" y="45" font-size="14" font-weight="700" fill="#FBF8F0" text-anchor="middle" letter-spacing="0">01</text>
+<text class="h rise" style="animation-delay:.2s" x="74" y="50" font-size="30" fill="#34322E">THE PROBLEM</text></svg>
