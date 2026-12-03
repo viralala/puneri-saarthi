@@ -1,0 +1,9 @@
+{
+  "name": "puneri-saarthi-cloud-run-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pre-event Cloud Run smoke test for Puneri Saarthi",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

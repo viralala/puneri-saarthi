@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puneri Saarthi · Cloud Run test</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+  button { font: inherit; padding: .7rem 1rem; margin: .3rem 0; width: 100%; border: 0; border-radius: .5rem; background: #c2185b; color: #fff; }
+  pre { background: #f4f4f4; padding: .7rem; border-radius: .5rem; white-space: pre-wrap; }
+  video { width: 100%; border-radius: .5rem; background: #000; }
+</style>
+</head>
+<body>
+<h1>Puneri Saarthi: Cloud Run test</h1>
+<p>Pre-event deployment check for GDG Pune "Build with Gemini". The real app is built on 5 Dec.</p>
+<button id="cam">1. Test camera</button>
+<video id="v" autoplay playsinline muted hidden></video>
+<button id="mic">2. Test microphone</button>
+<button id="gem">3. Test Gemini API (server-side)</button>
+<pre id="out">Server is up. Tap a test.</pre>
+<script>
+  const out = document.getElementById('out');
+  const log = m => out.textContent = m;
+  document.getElementById('cam').onclick = async () => {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      const v = document.getElementById('v'); v.srcObject = s; v.hidden = false;
+      log('Camera OK');
+    } catch (e) { log('Camera failed: ' + e.message); }
+  };
+  document.getElementById('mic').onclick = async () => {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      s.getTracks().forEach(t => t.stop());
+      log('Microphone OK');
+    } catch (e) { log('Microphone failed: ' + e.message); }
+  };
+  document.getElementById('gem').onclick = async () => {
+    log('Calling Gemini…');
+    try { log(JSON.stringify(await (await fetch('/api/gemini-ping')).json(), null, 2)); }
+    catch (e) { log('Request failed: ' + e.message); }
+  };
+</script>
+</body>
+</html>

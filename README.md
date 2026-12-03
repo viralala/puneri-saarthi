@@ -162,6 +162,7 @@ Full plan and business model: [docs/product-roadmap.md](docs/product-roadmap.md)
 
 - [x] Problem research and sources ([docs/research-and-stats.md](docs/research-and-stats.md))
 - [x] Pitch deck and 60-second concept video
+- [ ] Google Cloud project ready + one test Cloud Run deployment before 5 Dec ([cloud-run-test/](cloud-run-test/)) · Test URL: _pending_
 - [ ] Station, feeder-route and RTA fare data (allowed in advance, ready by 4 Dec)
 - [ ] **5 Dec:** build the app on the Pink Line with Google AI Studio Build (11:00–13:00)
 - [ ] **5 Dec:** deploy to Google Cloud Run and add the live link here
