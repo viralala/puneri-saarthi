@@ -168,6 +168,8 @@ Full plan and business model: [docs/product-roadmap.md](docs/product-roadmap.md)
 - [ ] **5 Dec:** deploy to Google Cloud Run and add the live link here
 - [ ] **5 Dec:** demo video filmed on the train
 
+Full plan from hackathon to city scale, with milestones, metrics and risks: **[ROADMAP.md](ROADMAP.md)**
+
 <details>
 <summary><b>Repo contents</b></summary>
 

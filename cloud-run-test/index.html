@@ -2,46 +2,234 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puneri Saarthi · Cloud Run test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE2">
+<title>Puneri Saarthi · Pre-flight check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Instrument+Sans:wght@500;600&family=Geist+Mono&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
-  h1 { font-size: 1.4rem; margin-bottom: .2rem; }
-  button { font: inherit; padding: .7rem 1rem; margin: .3rem 0; width: 100%; border: 0; border-radius: .5rem; background: #c2185b; color: #fff; }
-  pre { background: #f4f4f4; padding: .7rem; border-radius: .5rem; white-space: pre-wrap; }
-  video { width: 100%; border-radius: .5rem; background: #000; }
+  :root {
+    --paper: #F4EFE2; --card: #FBF8F0; --soft: #DDD6C6; --rule: #C9C2B2;
+    --ink: #34322E; --mute: #7A7263; --pink: #FF48B0; --blue: #0078BF;
+    --display: 'Archivo', Bahnschrift, 'Arial Narrow', sans-serif;
+    --text: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'Geist Mono', Consolas, ui-monospace, monospace;
+    --deva: 'Noto Sans Devanagari', 'Nirmala UI', Mangal, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font: 500 16px/1.5 var(--text);
+    background: radial-gradient(circle, rgba(52,50,46,.13) 1px, transparent 1.3px) 0 0 / 22px 22px, var(--paper);
+  }
+  .wrap { max-width: 34rem; margin: 0 auto; padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem 3rem; }
+  .label { font: 400 .72rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+  /* header: logo mark from the video */
+  header { display: flex; gap: 1rem; align-items: center; margin: .5rem 0 1.75rem; }
+  .mark { flex: none; width: 64px; height: 64px; border: 5px solid var(--pink); border-radius: 50%; display: grid; place-items: center; }
+  .mark i { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); position: relative; }
+  .mark i::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--card); top: 5px; left: 5px; }
+  h1 { margin: 0; font: 800 2.3rem/0.95 var(--display); font-stretch: 75%; letter-spacing: .01em; text-transform: uppercase; }
+  .deva { font: 700 1.25rem/1.4 var(--deva); color: var(--pink); }
+
+  .intro { margin: 0 0 1.5rem; color: var(--mute); }
+  .intro b { color: var(--ink); font-weight: 600; }
+
+  /* the line: each check is a station */
+  ol.line { list-style: none; margin: 0; padding: 0; position: relative; }
+  ol.line::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 5px; background: var(--pink); border-radius: 3px; }
+  .stop { position: relative; padding: 0 0 1.6rem 3rem; }
+  .stop:last-child { padding-bottom: 0; }
+  .ring { position: absolute; left: 0; top: 2px; width: 31px; height: 31px; border-radius: 50%; border: 4px solid var(--ink); background: var(--paper); transition: background .3s, border-color .3s; }
+  .stop[data-state=ok] .ring { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 4px var(--paper); }
+  .stop[data-state=fail] .ring { border-color: var(--pink); background: var(--pink); box-shadow: inset 0 0 0 4px var(--paper); }
+  .stop[data-state=busy] .ring { border-color: var(--pink); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.18); } }
+  @media (prefers-reduced-motion: reduce) { .stop[data-state=busy] .ring { animation: none; } }
+  h2 { margin: 0; font: 800 1.45rem/1.1 var(--display); font-stretch: 75%; text-transform: uppercase; }
+  .stop[data-state=ok] h2 { color: var(--blue); }
+  .stop[data-state=fail] h2 { color: var(--pink); }
+  .stop p { margin: .15rem 0 .6rem; color: var(--mute); font-size: .95rem; }
+  .status { font: 400 .8rem/1.4 var(--mono); color: var(--ink); min-height: 1.1em; }
+
+  button {
+    font: 600 .95rem var(--text); color: var(--card); background: var(--ink); border: 0; border-radius: 999px;
+    padding: .6rem 1.15rem; cursor: pointer; min-height: 44px;
+  }
+  button:hover { background: var(--blue); }
+  button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: var(--pink); color: #fff; font-size: 1.05rem; padding: .85rem 1.4rem; width: 100%; margin-bottom: 2rem; }
+  button.primary:hover { background: var(--blue); }
+
+  /* camera viewfinder with corner brackets, as in the video */
+  .finder { position: relative; margin: .6rem 0; padding: 10px; display: none; }
+  .finder.on { display: block; }
+  .finder video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; background: var(--ink); }
+  .finder::before, .finder::after, .finder span::before, .finder span::after { content: ''; position: absolute; width: 26px; height: 26px; border: 4px solid var(--ink); }
+  .finder::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .finder::after { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+  .finder span::before { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+  .finder span::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+  canvas.wave { display: none; width: 100%; height: 70px; margin: .4rem 0; }
+  canvas.wave.on { display: block; }
+
+  .reply { display: none; margin: .6rem 0 0; background: var(--card); border: 1px solid var(--soft); border-left: 5px solid var(--pink); border-radius: 10px; padding: .8rem 1rem; }
+  .reply.on { display: block; }
+  .reply .deva-text { font: 600 1.15rem/1.5 var(--deva); margin: .2rem 0; white-space: pre-wrap; }
+
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  footer p { margin: .3rem 0; font-size: .9rem; color: var(--mute); }
+  .meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  footer a { color: var(--blue); }
 </style>
 </head>
 <body>
-<h1>Puneri Saarthi: Cloud Run test</h1>
-<p>Pre-event deployment check for GDG Pune "Build with Gemini". The real app is built on 5 Dec.</p>
-<button id="cam">1. Test camera</button>
-<video id="v" autoplay playsinline muted hidden></video>
-<button id="mic">2. Test microphone</button>
-<button id="gem">3. Test Gemini API (server-side)</button>
-<pre id="out">Server is up. Tap a test.</pre>
+<main class="wrap">
+  <div class="label">Pre-flight check · Google Cloud Run</div>
+  <header>
+    <div class="mark" aria-hidden="true"><i></i></div>
+    <div>
+      <h1>Puneri Saarthi</h1>
+      <div class="deva" lang="mr">पुणेरी सारथी</div>
+    </div>
+  </header>
+
+  <p class="intro">A camera-and-voice commute copilot for Pune, built with Gemini. This page checks the
+    <b>deployment</b> before build day: four stops, every one should turn blue. The real app is built on board Line 3 on <b>5 Dec</b>.</p>
+
+  <button class="primary" id="all">Run all checks</button>
+
+  <ol class="line">
+    <li class="stop" id="s-server" data-state="idle">
+      <span class="ring" aria-hidden="true"></span>
+      <h2>Server</h2>
+      <p>Cloud Run is serving this page over HTTPS.</p>
+      <div class="status" role="status"></div>
+    </li>
+    <li class="stop" id="s-cam" data-state="idle">
+      <span class="ring" aria-hidden="true"></span>
+      <h2>Camera</h2>
+      <p>Point the rear camera at a station sign.</p>
+      <button data-run="cam">Open camera</button>
+      <div class="finder" id="finder"><span></span><video id="video" autoplay playsinline muted></video></div>
+      <div class="status" role="status"></div>
+    </li>
+    <li class="stop" id="s-mic" data-state="idle">
+      <span class="ring" aria-hidden="true"></span>
+      <h2>Microphone</h2>
+      <p>Say something in Marathi, Hindi or English.</p>
+      <button data-run="mic">Listen for 4 s</button>
+      <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+      <div class="status" role="status"></div>
+    </li>
+    <li class="stop" id="s-gem" data-state="idle">
+      <span class="ring" aria-hidden="true"></span>
+      <h2>Gemini</h2>
+      <p>A real API call from the server. The key never reaches your phone.</p>
+      <button data-run="gem">Ask Gemini</button>
+      <div class="reply" id="reply">
+        <div class="label">Gemini replies</div>
+        <div class="deva-text" lang="mr" id="replyText"></div>
+      </div>
+      <div class="status" role="status"></div>
+    </li>
+  </ol>
+
+  <footer>
+    <div class="meta label" id="meta"></div>
+    <p>GDG Pune · Build with Gemini: Pune Metro Edition · <a href="https://github.com/viralala/puneri-saarthi">Source on GitHub</a></p>
+  </footer>
+</main>
+
 <script>
-  const out = document.getElementById('out');
-  const log = m => out.textContent = m;
-  document.getElementById('cam').onclick = async () => {
+  const $ = s => document.querySelector(s);
+  function mark(id, state, msg) {
+    const el = $('#' + id);
+    el.dataset.state = state;
+    el.querySelector('.status').textContent = msg || '';
+  }
+
+  async function server() {
+    mark('s-server', 'busy', 'Pinging…');
+    const t = performance.now();
+    try {
+      const info = await (await fetch('/api/info')).json();
+      const ms = Math.round(performance.now() - t);
+      mark('s-server', 'ok', `OK · ${ms} ms · ${location.protocol === 'https:' ? 'HTTPS' : 'HTTP (local)'}`);
+      $('#meta').innerHTML = [info.service, info.revision, 'Node ' + info.node].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+    } catch (e) { mark('s-server', 'fail', 'Server unreachable: ' + e.message); }
+  }
+
+  async function cam() {
+    mark('s-cam', 'busy', 'Asking for permission…');
     try {
       const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      const v = document.getElementById('v'); v.srcObject = s; v.hidden = false;
-      log('Camera OK');
-    } catch (e) { log('Camera failed: ' + e.message); }
-  };
-  document.getElementById('mic').onclick = async () => {
+      $('#video').srcObject = s;
+      $('#finder').classList.add('on');
+      const { width, height } = s.getVideoTracks()[0].getSettings();
+      mark('s-cam', 'ok', `OK · ${width}×${height}`);
+    } catch (e) { mark('s-cam', 'fail', 'Camera blocked: ' + e.message); }
+  }
+
+  async function mic() {
+    mark('s-mic', 'busy', 'Listening… speak now');
+    let stream;
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      s.getTracks().forEach(t => t.stop());
-      log('Microphone OK');
-    } catch (e) { log('Microphone failed: ' + e.message); }
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) { return mark('s-mic', 'fail', 'Microphone blocked: ' + e.message); }
+    const ctx = new AudioContext();
+    const an = ctx.createAnalyser(); an.fftSize = 1024;
+    ctx.createMediaStreamSource(stream).connect(an);
+    const cv = $('#wave'); cv.classList.add('on');
+    const g = cv.getContext('2d'), buf = new Uint8Array(an.fftSize);
+    cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio;
+    let peak = 0;
+    const end = performance.now() + 4000;
+    await new Promise(done => (function draw() {
+      an.getByteTimeDomainData(buf);
+      g.clearRect(0, 0, cv.width, cv.height);
+      g.strokeStyle = '#FF48B0'; g.lineWidth = 4 * devicePixelRatio; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < buf.length; i++) {
+        const v = (buf[i] - 128) / 128;
+        peak = Math.max(peak, Math.abs(v));
+        const x = i / (buf.length - 1) * cv.width, y = cv.height / 2 + v * cv.height * 1.4;
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.stroke();
+      performance.now() < end ? requestAnimationFrame(draw) : done();
+    })());
+    stream.getTracks().forEach(t => t.stop()); ctx.close();
+    peak > 0.04 ? mark('s-mic', 'ok', `OK · voice detected (peak ${Math.round(peak * 100)}%)`)
+                : mark('s-mic', 'fail', 'Mic works but heard nothing. Try again louder.');
+  }
+
+  async function gem() {
+    mark('s-gem', 'busy', 'Calling Gemini…');
+    const t = performance.now();
+    try {
+      const r = await (await fetch('/api/gemini-ping')).json();
+      const ms = Math.round(performance.now() - t);
+      if (!r.ok) return mark('s-gem', 'fail', 'Failed: ' + r.error);
+      $('#replyText').textContent = r.reply;
+      $('#reply').classList.add('on');
+      mark('s-gem', 'ok', `OK · ${r.model} · ${ms} ms`);
+    } catch (e) { mark('s-gem', 'fail', 'Request failed: ' + e.message); }
+  }
+
+  const runs = { cam, mic, gem };
+  document.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => {
+    b.disabled = true; await runs[b.dataset.run](); b.disabled = false;
+  });
+  $('#all').onclick = async e => {
+    e.target.disabled = true;
+    await server(); await cam(); await mic(); await gem();
+    e.target.disabled = false;
   };
-  document.getElementById('gem').onclick = async () => {
-    log('Calling Gemini…');
-    try { log(JSON.stringify(await (await fetch('/api/gemini-ping')).json(), null, 2)); }
-    catch (e) { log('Request failed: ' + e.message); }
-  };
+  server();
 </script>
 </body>
 </html>

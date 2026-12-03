@@ -23,6 +23,11 @@ async function geminiPing() {
 
 http.createServer(async (req, res) => {
   if (req.url === '/healthz') return res.end('ok');
+  if (req.url === '/api/info') {
+    // K_SERVICE / K_REVISION are set by Cloud Run; absent locally
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ service: process.env.K_SERVICE || 'local', revision: process.env.K_REVISION, node: process.versions.node }));
+  }
   if (req.url === '/api/gemini-ping') {
     const out = await geminiPing().catch(e => ({ ok: false, error: e.message }));
     res.writeHead(out.ok ? 200 : 500, { 'Content-Type': 'application/json' });
